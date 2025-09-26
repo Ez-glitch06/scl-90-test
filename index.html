@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCL-90症状自评量表 - 专业版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h1>SCL-90症状自评量表</h1>
+            <p class="subtitle">专业心理健康评估与可视化分析</p>
+        </header>
+        
+        <div class="content-container">
+            <div class="intro-panel">
+                <h2>全面的心理健康评估</h2>
+                <p>SCL-90是国际上公认的心理健康量表之一，包含90个项目，涵盖广泛的精神症状学内容。</p>
+                
+                <div class="feature-list">
+                    <div class="feature">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>详细的可视化结果分析</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-bolt"></i>
+                        <span>自动跳转，答题更流畅</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>专业评估与解读</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-lock"></i>
+                        <span>数据完全本地处理，保护隐私</span>
+                    </div>
+                </div>
+                
+                <div class="warning">
+                    <p><strong>重要提示：</strong>本测试结果仅供参考，不能作为临床诊断依据。如果您有严重心理困扰，请咨询专业心理医生或精神科医师。</p>
+                </div>
+                
+                <button class="start-btn" id="start-btn">
+                    <i class="fas fa-play-circle"></i> 开始测试
+                </button>
+            </div>
+            
+            <div class="test-panel" id="test-screen">
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>完成进度</span>
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                </div>
+                
+                <div class="question-container">
+                    <div class="question-text" id="question-text">问题将显示在这里</div>
+                    
+                    <div class="options" id="options-container">
+                        <!-- 选项将由JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-prev" id="prev-btn" disabled>
+                        <i class="fas fa-arrow-left"></i> 上一题
+                    </button>
+                    <button class="btn btn-submit" id="submit-btn" style="display: none;">
+                        <i class="fas fa-check-circle"></i> 提交问卷
+                    </button>
+                </div>
+                
+                <div class="auto-advance-notice">
+                    <i class="fas fa-info-circle"></i> 选择答案后将自动进入下一题
+                </div>
+            </div>
+            
+            <div class="result-panel" id="result-screen">
+                <div class="result-header">
+                    <h2>SCL-90症状自评量表测试结果</h2>
+                    <p>注：测试结果已保存，随时可找回报告</p>
+                </div>
+                
+                <div class="overall-assessment">
+                    <h3>总体评估</h3>
+                    <div class="score-cards">
+                        <div class="score-card">
+                            <h3>总分</h3>
+                            <div class="total-score" id="total-score">0</div>
+                            <div class="score-interpretation" id="total-interpretation">正常范围</div>
+                        </div>
+                        
+                        <div class="score-card">
+                            <h3>平均分</h3>
+                            <div class="total-score" id="average-score">0</div>
+                            <div class="score-interpretation">总症状指数</div>
+                        </div>
+                        
+                        <div class="score-card">
+                            <h3>阳性项目数</h3>
+                            <div class="total-score" id="positive-items">0</div>
+                            <div class="score-interpretation">≥2分的项目数</div>
+                        </div>
+                    </div>
+                    
+                    <div class="positive-indicator" id="positive-indicator"></div>
+                    
+                    <p>说明：按全国正常人SCL-90常模(N=1388)(1-5级评分)（国内医院常用常模），当测试总分超过160分，或阳性项目数超过43项，需考虑筛选阳性，阳性即说明可能存在问题。</p>
+                    
+                    <div class="report-link">
+                        <p><i class="fas fa-link"></i> 您的报告链接：<span id="report-link">生成中...</span></p>
+                    </div>
+                </div>
+                
+                <div class="section-title">各因子得分详情</div>
+                
+                <table class="factors-table">
+                    <thead>
+                        <tr>
+                            <th>因子</th>
+                            <th>总分</th>
+                            <th>平均分</th>
+                            <th>参考结果</th>
+                        </tr>
+                    </thead>
+                    <tbody id="factors-table-body">
+                        <!-- 因子表格内容将由JavaScript动态生成 -->
+                    </tbody>
+                </table>
+                
+                <div class="section-title">各因子得分分析</div>
+                
+                <div class="chart-container">
+                    <canvas id="factorChart"></canvas>
+                </div>
+                
+                <div class="section-title">阳性症状分析</div>
+                
+                <div class="score-cards">
+                    <div class="score-card">
+                        <h3>阳性项目数</h3>
+                        <div class="total-score" id="positive-items-detail">0/90</div>
+                        <div class="score-interpretation" id="positive-interpretation">正常</div>
+                        <p>阳性项目数反映症状的广泛性，是表明在哪一点有明显的不适</p>
+                    </div>
+                    
+                    <div class="score-card">
+                        <h3>阳性症状均分</h3>
+                        <div class="total-score" id="positive-average">0</div>
+                        <div class="score-interpretation" id="positive-average-interpretation">正常</div>
+                        <p>阳性症状均分反映症状的强度</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">各因子详细分析</div>
+                
+                <div class="factor-details" id="factors-container">
+                    <!-- 因子分析结果将由JavaScript动态生成 -->
+                </div>
+                
+                <div class="section-title">综合解读与建议</div>
+                
+                <div class="interpretation">
+                    <h3>总体评估</h3>
+                    <p id="general-interpretation">根据测试结果，您目前的心理状态总体良好。</p>
+                    
+                    <h3>专业建议</h3>
+                    <p id="recommendation">继续保持健康的生活方式和积极的心态。定期进行自我心理调适，如有需要可寻求专业心理咨询。</p>
+                </div>
+                
+                <div class="warning">
+                    <p>免责声明：本测试结果为自动化分析，仅供参考，不能替代专业心理评估。如果您测试结果显示可能存在心理困扰，建议咨询心理健康专业人士获取更全面的评估和建议。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="debug-info" id="debug-info">
+        调试信息
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
